@@ -1,0 +1,18 @@
+@startuml
+title: Step 4C: QT/QTc Interval
+start
+:Measure QTc\n(Bazett: QTc = QT / √RR)\nNormal: M ≤450ms, F ≤460ms;
+
+if (QTc?) then (Normal)
+  :Continue;
+elseif (Prolonged >460–500 ms) then
+  #Plum:Long QT\n(Congenital LQTS,\nDrug-induced,\nElectrolyte abnormality,\nIschemia);
+  if (QTc > 500 ms?) then (Yes)
+    #LightCoral:HIGH RISK\nTorsades de Pointes;
+    stop
+  else (No)
+  endif
+elseif (Short <320 ms) then
+  #Plum:Short QT\n(Hypercalcemia,\nDigoxin effect,\nShort QT Syndrome);
+endif
+@enduml

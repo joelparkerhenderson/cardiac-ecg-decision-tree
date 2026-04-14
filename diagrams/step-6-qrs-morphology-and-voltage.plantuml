@@ -1,0 +1,51 @@
+@startuml
+title: Step 6: QRS Morphology & Voltage
+start
+:Assess QRS voltage\nand morphology;
+
+if (Voltage?) then (Low voltage\nlimb <5mm or\nprecordial <10mm)
+  #LightBlue:Consider: Pericardial\neffusion, COPD, Obesity,\nHypothyroidism,\nAmyloidosis;
+elseif (High voltage) then
+  if (LVH criteria met?\nSokolow-Lyon or Cornell) then (Yes)
+    #Wheat:LVH;
+    if (Strain pattern?\nST depression +\nT inversion lateral) then (Yes)
+      #Wheat:LVH with strain;
+    else (No)
+    endif
+  elseif (R>S in V1 +\nRight axis) then
+    #Wheat:RVH;
+    if (RV strain pattern?\nST depression/T inv\nV1-V3, II,III,aVF) then (Yes)
+      #Wheat:RVH with strain;
+    else (No)
+    endif
+  else (Normal voltage)
+  endif
+else (Normal voltage)
+endif
+
+:Assess Q waves;
+
+if (Pathological Q waves?\n≥30ms or ≥25% of R) then (Yes)
+  if (Location?) then (II, III, aVF)
+    #Orange:Prior Inferior MI;
+  elseif (V1–V4) then
+    #Orange:Prior Anterior MI;
+  elseif (I, aVL, V5–V6) then
+    #Orange:Prior Lateral MI;
+  else (Widespread)
+    #Orange:Cardiomyopathy\nor Infiltrative disease;
+  endif
+else (No)
+endif
+
+:Assess R-wave progression\nV1–V6;
+
+if (R-wave progression?) then (Normal)
+  :Continue;
+elseif (Poor R-wave\nprogression V1–V4) then
+  #LightBlue:Consider: Prior anterior MI,\nLVH, LBBB,\nCardiomyopathy;
+elseif (Tall R in V1) then
+  #LightBlue:Consider: RVH, RBBB,\nPosterior MI, WPW, HCM;
+endif
+
+@enduml

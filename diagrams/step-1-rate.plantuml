@@ -1,0 +1,20 @@
+@startuml
+title Step 1: Rate
+
+start
+:Calculate ventricular rate\nfrom RR interval;
+
+if (Heart rate?) then (< 60 bpm)
+  :Bradycardia;
+  -> Go to Bradycardia sub-tree;
+  detach
+elseif (60–100 bpm) then
+  :Normal rate;
+elseif (> 100 bpm) then
+  :Tachycardia;
+  -> Go to Tachycardia sub-tree;
+  detach
+endif
+
+@enduml
+

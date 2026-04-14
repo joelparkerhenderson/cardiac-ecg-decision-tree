@@ -1,0 +1,28 @@
+@startuml
+title: Step 2: Rhythm
+start
+:Assess RR interval regularity;
+
+if (RR regularity?) then (Regular)
+  :Proceed to P-wave analysis;
+elseif (Regularly irregular) then
+  if (Progressive PR prolongation\nwith dropped beat?) then (Yes)
+    #LightCoral:Second-degree AV Block\nMobitz Type I (Wenckebach);
+    stop
+  else (No)
+    #LightCoral:Atrial Flutter with\nvariable block\nor SA Exit Block;
+    stop
+  endif
+elseif (Irregularly irregular) then
+  if (P waves discernible?) then (No)
+    #LightCoral:Atrial Fibrillation;
+    stop
+  elseif (≥3 P-wave morphologies) then
+    #LightCoral:Multifocal Atrial\nTachycardia (MAT);
+    stop
+  else (Ectopy in regular rhythm)
+    #LightCoral:Frequent Premature Beats\n(PACs or PVCs);
+    stop
+  endif
+endif
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title: Special patterns at any step
+start
+:Cross-cutting findings\nto recognize at any step;
+
+floating note right
+  **Critical ECG Patterns:**
+
+  • **S1Q3T3** + RAD + sinus tachy
+    → Acute Pulmonary Embolism
+
+  • **Low voltage + electrical alternans**
+    → Pericardial Effusion / Tamponade
+
+  • **Diffuse ST elevation + PR depression**
+    → Acute Pericarditis
+
+  • **Osborn (J) waves**
+    → Hypothermia
+
+  • **Epsilon waves** (V1–V3)
+    → ARVC
+
+  • **Digoxin effect:**
+    Reverse-tick ST, short QT
+
+  • **Digoxin toxicity:**
+    Bidirectional VT, accelerated
+    junctional, regularized AF
+
+  • **Hyperkalemia progression:**
+    Peaked T → flat P → wide QRS
+    → sine wave → VF/asystole
+
+  • **Hypokalemia:**
+    ST depression, flat T,
+    prominent U waves
+
+  • **Hypercalcemia:** Short QT
+
+  • **Hypocalcemia:** Long QT
+end note
+stop
+@enduml

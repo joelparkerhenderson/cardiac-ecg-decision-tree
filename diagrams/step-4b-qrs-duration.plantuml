@@ -1,0 +1,28 @@
+@startuml
+title: Step 4B: QRS Duration
+start
+:Measure QRS duration\n(normal 60–100 ms);
+
+if (QRS duration?) then (Narrow <120 ms)
+  :Supraventricular origin;
+elseif (Borderline 100–120 ms) then
+  #LightBlue:Incomplete BBB\nor Fascicular Block;
+elseif (Wide ≥120 ms) then
+  if (QRS morphology?) then (RSR' in V1-V2 +\nwide S in I,V5-V6)
+    #Khaki:Right Bundle\nBranch Block (RBBB);
+    if (Axis deviation?) then (Left axis)
+      #Khaki:Bifascicular Block\n(RBBB + LAFB);
+    elseif (Right axis) then
+      #Khaki:Bifascicular Block\n(RBBB + LPFB);
+    elseif (+ First-degree\nAV block) then
+      #Khaki:Trifascicular Block;
+    else (None)
+    endif
+  elseif (Broad R in I,aVL,V5-V6\n+ deep S in V1-V2\n+ no septal Q) then
+    #Khaki:Left Bundle\nBranch Block (LBBB);
+  else (Wide bizarre QRS\nnot fitting BBB)
+    #LightCoral:Ventricular rhythm\nor Hyperkalemia\nor Drug toxicity;
+    stop
+  endif
+endif
+@enduml

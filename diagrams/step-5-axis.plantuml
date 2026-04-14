@@ -1,0 +1,16 @@
+@startuml
+title: Step 5: Axis
+start
+:Determine QRS axis\nusing leads I and aVF;
+
+if (Axis?) then (Normal\n−30° to +90°)
+  :Normal axis;
+elseif (Left Axis Deviation\n−30° to −90°) then
+  #LightBlue:Consider: LAFB, LVH,\nInferior MI, LBBB,\nWPW, ASD primum;
+elseif (Right Axis Deviation\n+90° to +180°) then
+  #LightBlue:Consider: RVH, PE,\nCOPD, LPFB,\nLateral MI, ASD secundum;
+elseif (Extreme/Northwest\n−90° to ±180°) then
+  #LightCoral:Consider: VT,\nSevere RVH,\nHyperkalemia,\nLead misplacement;
+endif
+
+@enduml

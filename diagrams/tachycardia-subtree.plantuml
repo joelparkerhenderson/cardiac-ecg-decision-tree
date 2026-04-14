@@ -1,0 +1,110 @@
+@startuml
+title Tachycardia Sub-tree\n(Rate >100 bpm)
+start
+:Tachycardia\nHeart rate > 100 bpm;
+if (QRS width?) then (Narrow <120 ms)
+  if (Rhythm?) then (Regular)
+    if (P-wave analysis?) then (Sinus P waves\nupright in II)
+      if (Rate?) then (100–150 bpm)
+        #LightCoral:Sinus Tachycardia;
+        note right
+          Causes: fever, pain,
+          hypovolemia, anxiety,
+          anemia, thyrotoxicosis,
+          PE, heart failure
+        end note
+        stop
+      else (Exactly ~150 bpm)
+        #LightCoral:Consider Atrial\nFlutter 2:1 block;
+        stop
+      endif
+    elseif (No visible P /\nP buried in QRS) then
+      if (Pseudo-R' in V1\nor pseudo-S inferior?) then (Yes)
+        #LightCoral:AVNRT;
+        stop
+      else (No)
+        #LightCoral:SVT (AVNRT\nor AVRT);
+        stop
+      endif
+    elseif (Retrograde P after QRS) then
+      if (RP interval?) then (Short RP)
+        #LightCoral:AVNRT (typical)\nor Orthodromic AVRT;
+        stop
+      else (Long RP)
+        #LightCoral:Atypical AVNRT\nor Atrial Tachycardia\nor PJRT;
+        stop
+      endif
+    elseif (Sawtooth flutter waves) then
+      #LightCoral:Atrial Flutter;
+      stop
+    elseif (Abnormal P morphology\nrate 100–250) then
+      #LightCoral:Focal Atrial\nTachycardia;
+      stop
+    endif
+  else (Irregular)
+    if (P waves?) then (No P waves,\nchaotic baseline)
+      #LightCoral:Atrial Fibrillation;
+      stop
+    elseif (Flutter waves,\nvariable conduction) then
+      #LightCoral:Atrial Flutter\nvariable block;
+      stop
+    elseif (≥3 P morphologies,\nvarying PP and PR) then
+      #LightCoral:Multifocal Atrial\nTachycardia (MAT);
+      stop
+    endif
+  endif
+else (Wide ≥120 ms)
+  note right
+    **Assume VT until
+    proven otherwise**
+    (~80% of wide complex
+    tachycardias are VT)
+  end note
+  :Apply Brugada Algorithm;
+  if (Absence of RS in\nALL precordial leads?) then (Yes)
+    #LightCoral:Ventricular\nTachycardia (VT);
+    stop
+  else (No)
+    if (RS interval >100 ms\nin any precordial lead?) then (Yes)
+      #LightCoral:Ventricular\nTachycardia (VT);
+      stop
+    else (No)
+      if (AV dissociation?\nFusion/capture beats?) then (Yes)
+        #LightCoral:Ventricular\nTachycardia (VT);
+        stop
+      else (No)
+        if (VT morphology criteria\nin V1 and V6?) then (Met)
+          #LightCoral:Ventricular\nTachycardia (VT);
+          stop
+        else (Not met)
+          #LightCoral:SVT with aberrant\nconduction (BBB);
+          stop
+        endif
+      endif
+    endif
+  endif
+
+  note right
+    **Other wide complex considerations:**
+    • Pre-excited AF (WPW + AF) —
+      Do NOT give AV nodal blockers
+    • Antidromic AVRT (WPW)
+    • SVT with pre-existing BBB
+    • Drug toxicity
+    • Severe hyperkalemia (sine wave)
+  end note
+
+  if (Monomorphic vs\nPolymorphic VT?) then (Monomorphic\nuniform QRS)
+    #LightCoral:Monomorphic VT\n(structural heart disease,\nprior MI scar);
+    stop
+  else (Polymorphic\nvarying QRS)
+    if (Baseline QT?) then (Normal)
+      #LightCoral:Ischemic\nPolymorphic VT;
+      stop
+    else (Prolonged)
+      #LightCoral:Torsades de Pointes;
+      stop
+    endif
+  endif
+endif
+@enduml

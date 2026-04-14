@@ -1,0 +1,62 @@
+@startuml
+title: Step 7: ST Segment
+start
+:Compare ST segment\nto TP baseline\nat J-point;
+
+if (ST changes?) then (ST Elevation)
+  if (Morphology and distribution?) then (Convex/tombstone +\nreciprocal depression)
+    if (Territory?) then (V1–V4)
+      #Red:Anterior STEMI\n(LAD occlusion);
+      stop
+    elseif (II, III, aVF) then
+      #Red:Inferior STEMI\n(RCA/LCx occlusion);
+      stop
+    elseif (I, aVL, V5–V6) then
+      #Red:Lateral STEMI\n(LCx occlusion);
+      stop
+    elseif (V1-V2 depression +\nSTE in V7–V9) then
+      #Red:Posterior STEMI;
+      stop
+    elseif (V1, V3R–V4R +\ninferior STEMI) then
+      #Red:RV Infarction\n(proximal RCA);
+      stop
+    endif
+  elseif (Diffuse STE + PR depression\nno reciprocal changes) then
+    #Thistle:Acute Pericarditis;
+    stop
+  elseif (Concave upward +\nnotched J point +\nyoung patient) then
+    #LightGreen:Benign Early\nRepolarization;
+  elseif (Coved STE V1–V3 +\nRBBB morphology) then
+    #Plum:Brugada Syndrome;
+    stop
+  elseif (STE with LBBB) then
+    if (Sgarbossa criteria\nscore ≥3?) then (Yes)
+      #Red:Acute MI in\nsetting of LBBB;
+      stop
+    else (No)
+      :LBBB — consider\nclinical context;
+    endif
+  elseif (Persistent STE +\nQ waves + no acute sx) then
+    #Orange:LV Aneurysm;
+  endif
+elseif (ST Depression) then
+  if (Pattern?) then (Horizontal/downsloping\n≥1mm + chest pain)
+    #Orange:Myocardial Ischemia\n/ NSTEMI;
+    stop
+  elseif (Reciprocal to\nST elevation) then
+    :Reciprocal changes\n(confirms STEMI);
+  elseif (Diffuse depression +\nSTE in aVR) then
+    #Red:Left Main or\nsevere multi-vessel\ndisease;
+    stop
+  elseif (Scooped/sagging\nmorphology) then
+    #LightBlue:Digoxin effect;
+  elseif (Lateral leads\n+ LVH voltage) then
+    #Wheat:LVH strain pattern;
+  elseif (V1–V3 +\ntall R waves) then
+    #Orange:Consider\nPosterior MI;
+  endif
+else (No ST changes)
+  :Continue;
+endif
+
+@enduml

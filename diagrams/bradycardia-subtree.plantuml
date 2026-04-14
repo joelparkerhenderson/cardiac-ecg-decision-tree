@@ -1,0 +1,51 @@
+@startuml
+title Bradycardia Sub-tree\n(Rate <60 bpm)
+start
+:Bradycardia\nHeart rate < 60 bpm;
+if (P waves present?) then (Sinus P waves,\n1:1 conduction)
+  if (Rate and pattern?) then (40–60 bpm)
+    #LightCoral:Sinus Bradycardia;
+    note right
+      Physiologic: athletes,
+      sleep, vagal tone
+      Pathologic: sick sinus,
+      hypothyroidism,
+      hypothermia,
+      medications (β-blockers,
+      CCBs, digoxin)
+    end note
+    stop
+  elseif (Sinus pauses >3s) then
+    #LightCoral:Sinus Arrest\nor SA Exit Block;
+    stop
+  elseif (Alternating brady\nand tachy) then
+    #LightCoral:Tachy-Brady Syndrome\n(Sick Sinus Syndrome);
+    stop
+  endif
+elseif (P waves present,\nnot all conducted) then
+  :AV Block;
+  if (AV block type?) then (Progressive PR\nprolongation +\ndropped beat)
+    #LightCoral:Second-degree\nMobitz Type I;
+    stop
+  elseif (Constant PR +\nsudden dropped beat) then
+    #LightCoral:Second-degree\nMobitz Type II;
+    stop
+  elseif (No P-QRS relationship) then
+    if (Escape rhythm?) then (Narrow QRS\n40–60 bpm)
+      #LightCoral:Complete Heart Block\njunctional escape;
+      stop
+    else (Wide QRS\n20–40 bpm)
+      #LightCoral:Complete Heart Block\nventricular escape;
+      stop
+    endif
+  endif
+else (No P waves)
+  if (QRS morphology?) then (Narrow, 40–60 bpm)
+    #LightCoral:Junctional\nEscape Rhythm;
+    stop
+  else (Wide, 20–40 bpm)
+    #LightCoral:Ventricular Escape\n(Idioventricular Rhythm);
+    stop
+  endif
+endif
+@enduml

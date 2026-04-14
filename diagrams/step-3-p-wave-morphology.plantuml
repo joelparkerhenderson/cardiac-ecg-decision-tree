@@ -1,0 +1,64 @@
+@startuml
+title: Step 3: P-Wave Morphology
+start
+:Examine P waves;
+
+if (P waves present\nand upright in lead II?) then (Yes)
+  if (P-wave duration\nand amplitude?) then (Normal\n<120ms, <2.5mm)
+    :Normal sinus P waves;
+  elseif (>120ms, notched/bifid\nin II, negative terminal\nforce in V1) then
+    #Wheat:Left Atrial\nEnlargement (LAE);
+  elseif (>2.5mm, peaked\nin II, tall P in V1) then
+    #Wheat:Right Atrial\nEnlargement (RAE);
+  endif
+elseif (No P waves) then
+  if (Irregularly irregular QRS?) then (Yes)
+    #LightCoral:Atrial Fibrillation;
+    stop
+  elseif (Fibrillatory baseline?) then
+    #LightCoral:Atrial Fibrillation;
+    stop
+  else (Regular QRS, no visible P)
+    if (Rate?) then (40–60 bpm)
+      #LightCoral:Junctional Rhythm;
+      stop
+    elseif (60–100 bpm) then
+      #LightCoral:Accelerated\nJunctional Rhythm;
+      stop
+    elseif (>100 bpm) then
+      #LightCoral:Junctional\nTachycardia;
+      stop
+    endif
+  endif
+elseif (Sawtooth/flutter waves\n~300/min) then
+  if (Conduction ratio?) then (2:1 ~150 bpm)
+    #LightCoral:Atrial Flutter\n2:1 block;
+    stop
+  elseif (3:1 or 4:1) then
+    #LightCoral:Atrial Flutter\nhigher-degree block;
+    stop
+  else (Variable)
+    #LightCoral:Atrial Flutter\nvariable block;
+    stop
+  endif
+elseif (Retrograde P waves\ninverted in II,III,aVF) then
+  if (Timing relative to QRS?) then (Before QRS, short PR)
+    #LightCoral:Low atrial or\ncoronary sinus rhythm;
+    stop
+  else (After or within QRS)
+    #LightCoral:Junctional rhythm\nor AVNRT;
+    stop
+  endif
+elseif (≥3 P-wave morphologies) then
+  if (Rate?) then (>100 bpm)
+    #LightCoral:Multifocal Atrial\nTachycardia;
+    stop
+  else (<100 bpm)
+    #LightCoral:Wandering Atrial\nPacemaker;
+    stop
+  endif
+elseif (More P waves than QRS) then
+  :AV Block — see PR interval;
+endif
+
+@enduml

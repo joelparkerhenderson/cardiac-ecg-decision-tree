@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ecgwaves.com)",
+      "WebFetch(domain:ecgweekly.com)",
+      "WebFetch(domain:litfl.com)",
+      "Bash(wc:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

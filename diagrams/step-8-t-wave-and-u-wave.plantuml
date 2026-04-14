@@ -1,0 +1,52 @@
+@startuml
+title: Step 8: T-Wave & U-Wave
+start
+
+:Assess T-wave morphology;
+
+if (T-wave findings?) then (Normal)
+  :Continue;
+elseif (T-wave inversion) then
+  if (Pattern?) then (Deep symmetric\nin contiguous leads)
+    #Orange:Myocardial Ischemia;
+  elseif (Deep symmetric V1–V6\nor biphasic V2–V3\nafter resolved chest pain) then
+    #Red:Wellens Syndrome\n(critical LAD stenosis);
+    stop
+  elseif (Diffuse deep inversions +\nprolonged QT +\ngiant negative T) then
+    #Plum:Raised ICP /\nSubarachnoid\nhemorrhage;
+    stop
+  elseif (Right precordial V1–V3 +\nRAD + S1Q3T3) then
+    #Plum:Acute Pulmonary\nEmbolism;
+    stop
+  elseif (Epsilon waves +\nT inv V1–V3) then
+    #Plum:ARVC;
+    stop
+  else (Isolated V1–V2\nor juvenile pattern)
+    #LightGreen:Normal variant;
+  endif
+elseif (Peaked/hyperacute T waves) then
+  if (Pattern?) then (Tall, broad, symmetric\nin contiguous leads)
+    #Red:Hyperacute T waves\n(earliest STEMI sign);
+    stop
+  else (Tall, narrow, tented,\ndiffuse)
+    #Plum:Hyperkalemia;
+    stop
+  endif
+elseif (Flattened T waves) then
+  #LightBlue:Consider: Hypokalemia,\nIschemia, Normal variant;
+endif
+
+:Assess U waves;
+
+if (U-wave findings?) then (None)
+  :Continue;
+elseif (Prominent U waves\n>1–2mm) then
+  #LightBlue:Consider: Hypokalemia,\nBradycardia, LVH, Digoxin;
+elseif (Inverted U waves) then
+  #LightBlue:Consider: Ischemia,\nLVH, Volume overload;
+endif
+
+#LightGreen:Normal ECG\nor non-specific findings;
+stop
+
+@enduml

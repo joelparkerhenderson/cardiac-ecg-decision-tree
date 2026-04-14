@@ -1,0 +1,40 @@
+@startuml
+title: Step 4A: PR Interval
+start
+:Measure PR interval\n(normal 120–200 ms);
+
+if (PR interval?) then (Normal 120–200 ms,\nconstant)
+  :Normal AV conduction;
+elseif (Short <120 ms) then
+  if (Delta wave present\n+ wide QRS?) then (Yes)
+    #Plum:Wolff-Parkinson-White\n(WPW) / Pre-excitation;
+    stop
+  else (No)
+    #LightBlue:Enhanced AV nodal\nconduction or\nLow atrial rhythm;
+  endif
+elseif (Prolonged >200 ms) then
+  if (PR pattern?) then (Constant, every P\nfollowed by QRS)
+    #LightCoral:First-degree\nAV Block;
+  elseif (Progressive prolongation\nwith dropped QRS) then
+    #LightCoral:Second-degree AV Block\nMobitz Type I\n(Wenckebach);
+    stop
+  elseif (Constant PR with\nsudden dropped QRS) then
+    #LightCoral:Second-degree AV Block\nMobitz Type II;
+    stop
+  elseif (Fixed 2:1 P:QRS ratio) then
+    #LightCoral:2:1 AV Block;
+    stop
+  elseif (Multiple consecutive\ndropped QRS) then
+    #LightCoral:High-grade AV Block;
+    stop
+  endif
+elseif (No P-QRS relationship\nAV dissociation) then
+  if (QRS morphology?) then (Narrow, 20–40 bpm)
+    #LightCoral:Complete AV Block\njunctional escape;
+    stop
+  else (Wide, 20–40 bpm)
+    #LightCoral:Complete AV Block\nventricular escape;
+    stop
+  endif
+endif
+@enduml
